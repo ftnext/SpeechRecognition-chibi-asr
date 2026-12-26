@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "SpeechRecognition-chibi-asr"
-description = "TODO write description or delete"
+description = "Example SpeechRecognition recognizer plugin for chibi-asr (Japanese)"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "nikkie", email = "takuyafjp+develop@gmail.com" }]
-keywords = ["TODO", "write", "keywords"]
+keywords = ["speech", "recognition", "japanese", "chibi-asr", "plugin"]
 classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
@@ -22,6 +22,12 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dynamic = ["version"]
+dependencies = [
+    "SpeechRecognition>=3.19.0",
+    "chibi-asr @ git+https://github.com/simulacra-inc/chibi-asr@v0.1.0",
+    "huggingface-hub",
+    "numpy",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -30,7 +36,10 @@ dev = [
 ]
 
 [project.urls]
-Repository = "TODO write repository URL"
+Repository = "https://github.com/ftnext/SpeechRecognition-chibi-asr"
+
+[project.entry-points.speech_recognition]
+chibi_asr = "speechrecognition_chibi_asr"
 
 [tool.setuptools.dynamic]
 version = { attr = "speechrecognition_chibi_asr.__version__" }
